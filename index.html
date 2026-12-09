@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Gym Flow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0c1e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#070914;--cd:rgba(21,26,51,.72);--tx:#f1f4ff;--mu:#9aa6d6;--bd:rgba(120,140,255,.22);--ac:#22d3ee;--ok:#22c55e;--wn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:system-ui,Tahoma,'Segoe UI',sans-serif;padding:max(18px,env(safe-area-inset-top)) 14px 48px;position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.5;animation:fl 14s ease-in-out infinite alternate}
+body::before{width:380px;height:380px;background:#0ea5e9;top:-120px;right:-100px}
+body::after{width:420px;height:420px;background:#c026d3;bottom:-160px;left:-120px;animation-delay:-7s}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.15)}}
+@keyframes pu{50%{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 44px rgba(34,211,238,.8),0 0 90px rgba(236,72,153,.5)}}
+.w{max-width:520px;margin:0 auto}
+.logo{text-align:center;margin:18px 0 6px}
+.logo img{width:88px;height:88px;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 0 30px rgba(34,211,238,.55),0 0 70px rgba(236,72,153,.35);animation:pu 3.5s ease-in-out infinite}
+.logo h1{margin:14px 0 4px;font-size:32px;letter-spacing:.5px;background:linear-gradient(90deg,#67e8f9,#f0abfc,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(34,211,238,.45))}
+.logo p{color:var(--mu);font-size:13.5px;margin:0}
+.c{background:var(--cd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.06),inset 0 1px 0 rgba(255,255,255,.06)}
+h3{margin:0 0 8px;font-size:18px}.h{color:var(--mu);font-size:13px;line-height:1.7}
+label{font-size:13px;color:var(--mu)}
+input,select{width:100%;padding:14px;margin:6px 0 12px;border-radius:14px;border:1px solid var(--bd);background:rgba(8,10,28,.7);color:var(--tx);font-size:16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(34,211,238,.18),0 0 18px rgba(34,211,238,.25)}
+button{border:0;border-radius:14px;padding:13px 15px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#0ea5e9,#8b5cf6 55%,#ec4899);box-shadow:0 6px 22px rgba(139,92,246,.45);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(236,72,153,.5)}button:active{transform:scale(.98)}button:disabled{opacity:.6}
+button.s{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid var(--bd)}
+button.g{background:linear-gradient(90deg,#16a34a,#10b981);box-shadow:0 6px 20px rgba(16,185,129,.35)}
+button.r{background:linear-gradient(90deg,#b91c1c,#e11d48);box-shadow:0 6px 20px rgba(225,29,72,.35)}
+button.b{width:100%;margin:5px 0}button.own{width:100%;margin-top:12px;background:none;box-shadow:none;border:1px dashed var(--bd);color:var(--mu);font-size:13px;padding:10px}button.own:hover{color:#fde68a;border-color:#f59e0b;box-shadow:0 0 18px rgba(245,158,11,.25)}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.row button{padding:8px 11px;font-size:13px}
+.bd{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;box-shadow:0 0 12px currentColor}
+.ok{background:#14532d;color:#86efac}.wn{background:#78350f;color:#fcd34d}.bad{background:#7f1d1d;color:#fca5a5}.tr{background:#1e3a8a;color:#93c5fd}
+.big{font-size:36px;font-weight:800;text-align:center;margin:8px 0;filter:drop-shadow(0 0 14px currentColor)}
+.err{color:#fca5a5;font-size:14px;min-height:20px;margin-bottom:6px}.pl{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(min-width:1024px){body.wide .w{max-width:1360px}body.wide .logo img{width:60px;height:60px}body.wide .logo h1{font-size:26px;margin:8px 0 2px}body.wide #gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}body.wide #gl .c{margin:0}body.wide #ft button{font-size:14px;padding:10px 16px}}
+.pw-wrap{position:relative;display:block;width:100%;min-width:0}
+.pw-wrap input{width:100%;padding-inline-end:48px!important}
+.pw-toggle{position:absolute!important;inset-inline-end:7px;top:50%;transform:translateY(-50%);width:34px!important;height:34px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:inherit!important;box-shadow:none!important;z-index:2;cursor:pointer;font-size:17px!important}
+/* GYMFLOW-V319-PASSWORD */
+.pw-wrap{position:relative;display:block;width:100%;min-width:0}.pw-wrap input{padding-inline-end:48px!important}.pw-toggle{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;margin:0;border:0;background:transparent;color:inherit;box-shadow:none;z-index:2;cursor:pointer;font-size:17px}
+</style></head><body><div class="w"><div class="logo"><img src="icon-192.png" alt=""><h1>Gym Flow</h1><p>إدارة اشتراكات جيمك · أونلاين وأوفلاين</p></div><div id="v"><div class="c h" style="text-align:center">⏳ جاري التحميل...<div id="dbg" dir="ltr" style="font-size:11px;margin-top:8px;word-break:break-all"></div></div></div></div>
+<script>
+(function(){var E=[];window.__dl=['b4'];window.__dbg=function(m){if(m)window.__dl.push(m);var d=document.getElementById('dbg');if(d)d.textContent=window.__dl.join(' > ')};__dbg('html');function add(m){E.push(String(m).slice(0,160))}
+addEventListener('error',function(e){var t=e.target;add(t&&t.src?'load failed: '+t.src:(e.message||'error')+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:''))},true);
+addEventListener('unhandledrejection',function(e){var r=e.reason;add('promise: '+((r&&(r.code||r.message))||r))});
+setTimeout(function(){var v=document.getElementById('v');if(!v||v.textContent.indexOf('جاري التحميل')<0)return;
+var n=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+v.innerHTML='<div class="c"><div class="err">⚠️ التحميل اتأخر</div><div class="h" style="margin:8px 0">اتأكد إن النت شغّال وجرّب تاني. لو المشكلة مستمرة ابعت الصورة دي للدعم.</div><div class="h" dir="ltr" style="text-align:left;word-break:break-all;font-size:11px">online='+navigator.onLine+' native='+n+' origin='+location.origin+'<br>'+(E.join('<br>')||'no errors captured')+'<br>trail: '+window.__dl.join(' > ')+'</div><button class="b" onclick="location.reload()">إعادة المحاولة</button></div>'},12000)})();
+</script>
+<script type="module">
+import{initializeApp,deleteApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import{getAuth,initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,persistentSingleTabManager,doc,getDoc,getDocFromServer,setDoc,deleteDoc,updateDoc,collection,getDocs,query,where,writeBatch,orderBy,onSnapshot,addDoc,getCountFromServer,Timestamp,serverTimestamp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const CFG={apiKey:"AIzaSyAouaG-1dlpijyLpEL2NXks-NQ5XmFYqJw",authDomain:"gymflow-96c65.firebaseapp.com",projectId:"gymflow-96c65",storageBucket:"gymflow-96c65.firebasestorage.app",messagingSenderId:"267599370974",appId:"1:267599370974:web:0bb6b4feb62b6f7029c04f"},app=initializeApp(CFG);
+window.__dbg&&__dbg('module');
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||/Electron/i.test(navigator.userAgent);
+const auth=NATIVE?initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence]}):getAuth(app),db=initializeFirestore(app,NATIVE?{experimentalForceLongPolling:true,localCache:persistentLocalCache({tabManager:persistentSingleTabManager({forceOwnership:true})})}:{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+window.__dbg&&__dbg('auth+db ok');
+const $=s=>document.querySelector(s),V=$('#v');
+const TO=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj({code:'timeout'}),ms))]);
+const TRASH_DAYS=2,TRIAL_DAYS=5,PAY={insta:'01205973246',cash:'01026748073',wa:'01205973246'},TIERS={mini:['MINI',200,['لاعبين بلا حد','موظف واحد','تقارير أساسية','دعم واتساب']],pro:['PRO',350,['كل مميزات MINI','حتى 5 موظفين وصلاحيات','تقارير متقدمة (إيراد وحضور)','أولوية في الدعم']],elite:['ELITE',600,['كل مميزات PRO','موظفين بلا حد','دعم مباشر سريع','أولوية في المميزات الجديدة']]},MUL=[['شهري',1,30],['3 شهور',2.5,90],['سنوي',9,365]],tierOf=g=>g.plan==='trial'?'elite':(TIERS[g.tier]?g.tier:'mini');let TS='mini',PLANS=[];const setT=t=>{TS=t;PLANS=MUL.map(m=>[m[0]+' '+TIERS[t][0],Math.round(TIERS[t][1]*m[1]),m[2]])};setT('mini');
+const day=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>day(new Date()),fd=s=>s.split('-').reverse().join('/');
+const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return day(d)},diff=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+const wa=(n,t)=>window.open('https://wa.me/2'+n+'?text='+encodeURIComponent(t),'_blank');
+const E={'timeout':'السيرفر مش بيرد (انتظرنا 20 ثانية). اتأكد من النت وجرّب تاني.','auth/email-already-in-use':'الاسم ده مستخدم. اختار اسم تاني.','taken':'الاسم ده مستخدم. اختار اسم تاني.','auth/invalid-credential':'الاسم أو كلمة السر غلط.','auth/wrong-password':'الاسم أو كلمة السر غلط.','auth/user-not-found':'الاسم أو كلمة السر غلط.','auth/weak-password':'كلمة السر ضعيفة (6 حروف على الأقل).','auth/invalid-email':'الإيميل مكتوب غلط.','auth/network-request-failed':'مفيش نت. الدخول لأول مرة محتاج إنترنت.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرّب.','permission-denied':'مفيش صلاحية. تأكد من قواعد الأمان.'};
+const nz=v=>v.trim().toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').replace(/\//g,'');
+const rid=()=>'u'+Math.random().toString(36).slice(2,12)+'@gymflow.app',genPw=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';return[...crypto.getRandomValues(new Uint8Array(8))].map(x=>a[x%a.length]).join('')};
+async function mail(v){v=v.trim();if(v.includes('@'))return v.toLowerCase();try{const s=await getDoc(doc(db,'logins',nz(v)));if(s.exists())return s.data().email}catch(e){}return v.toLowerCase().replace(/\s+/g,'')+'@gymflow.app'}
+const em=e=>E[e.code]||('حصل خطأ: '+(e.code||e.message));
+const plansHtml=()=>PLANS.map(p=>`<div class="pl"><span>${p[0]}</span><b>${p[1]} جنيه</b></div>`).join('');
+const planTxt=()=>PLANS.map(p=>`• ${p[0]}: ${p[1]} ج`).join('\n');
+let U=null,G=null,ADM=false;
+function evalG(d){const end=day(d.expiresAt.toDate()),seen=[today(),localStorage.gf_seen||''].sort()[1];localStorage.gf_seen=seen;const del=d.status==='deleted',sus=d.status==='suspended'||del,ok=!sus&&end>=seen,left=diff(end,seen);
+const msg=del?'تم حذف حساب الجيم. تواصل مع الإدارة.':sus?'تم إيقاف حساب الجيم. تواصل مع الإدارة.':ok?'':(d.plan==='trial'?'انتهت الفترة التجريبية':'انتهى اشتراك التطبيق');
+return{end,ok,sus,del,left,paid:d.plan!=='trial',msg}}
+function authView(mode,err){const up=mode==='up',ow=mode==='own';V.innerHTML=`<div class="c"><h3>${up?'حساب جديد لجيمك (مجاني '+TRIAL_DAYS+' أيام)':ow?'👑 دخول المالك':'تسجيل الدخول'}</h3>
+${up?'<label>اسم الجيم</label><input id="gn"><label>رقم الواتساب</label><input id="gp" type="tel" dir="ltr" placeholder="01xxxxxxxxx">':''}
+<label>${up?'اسم المستخدم (هتدخل بيه)':'اسم المستخدم'}</label><input id="em" autocapitalize="none" autocorrect="off" autocomplete="username"><label>كلمة السر</label><input id="pw" type="password" autocapitalize="none" autocorrect="off" autocomplete="${up?'new':'current'}-password">
+<div class="err" id="er">${err||''}</div><button class="b" id="go">${up?'إنشاء الحساب':'دخول'}</button>
+${ow?'':`<button class="b s" id="sw">${up?'عندي حساب. دخول':'جيم جديد؟ سجّل مجاناً'}</button>`}${up?'':'<button class="b s" id="fg">نسيت كلمة السر؟ كلّم الإدارة</button>'}${ow?'<button class="b s" id="bk">← رجوع لدخول الجيمات</button>':up?'':'<button class="own" id="ow">👑 دخول المالك</button>'}</div>`;
+if($('#sw'))$('#sw').onclick=()=>authView(up?'in':'up');if($('#ow'))$('#ow').onclick=()=>{location.hash='#owner';authView('own')};if($('#bk'))$('#bk').onclick=()=>{history.replaceState(0,'',location.pathname);authView('in')};if($('#fg'))$('#fg').onclick=()=>wa(PAY.wa,'*نسيت كلمة السر - Gym Flow*\nاسم المستخدم: '+($('#em').value.trim()||'؟'));
+$('#go').onclick=async()=>{const nmv=$('#em').value,p=$('#pw').value,b=$('#go');$('#er').textContent='';if(!nmv.trim()||!p)return $('#er').textContent='اكتب اسم المستخدم وكلمة السر';
+if(up&&!$('#gn').value.trim())return $('#er').textContent='اكتب اسم الجيم';if(up&&nz(nmv).length<3)return $('#er').textContent='اسم المستخدم 3 أحرف على الأقل';if(up&&p.length<6)return $('#er').textContent=E['auth/weak-password'];b.disabled=true;
+try{if(up){const k=nz(nmv);if((await getDoc(doc(db,'logins',k))).exists())throw{code:'taken'};localStorage.gf_pend=JSON.stringify({n:$('#gn').value.trim(),p:$('#gp').value.trim(),k});await createUserWithEmailAndPassword(auth,rid(),p)}else await TO((async()=>signInWithEmailAndPassword(auth,await mail(nmv),p))(),25000)}catch(x){b.disabled=false;$('#er').textContent=em(x)}}}
+async function mkGym(u){const pd=JSON.parse(localStorage.gf_pend||'{}');if(pd.k){try{await setDoc(doc(db,'logins',pd.k),{email:u.email,gymId:u.uid,uid:u.uid})}catch(e){localStorage.removeItem('gf_pend');try{await u.delete()}catch(x){}throw{code:'taken'}}}const d={name:pd.n||'جيمي',phone:pd.p||'',email:u.email,username:pd.k||'',status:'trial',plan:'trial',createdAt:serverTimestamp(),expiresAt:Timestamp.fromDate(new Date(addD(today(),TRIAL_DAYS)+'T23:59:59'))};await setDoc(doc(db,'gyms',u.uid),d);localStorage.removeItem('gf_pend');return(await getDoc(doc(db,'gyms',u.uid))).data()}
+/* دخول سريع أوفلاين: لو الجيم اتفتح قبل كده على الجهاز ده والنت مقطوع/ضعيف، يفتح التطبيق من آخر بيانات اشتراك محفوظة */
+function offlineEnter(c){try{const seen=[today(),localStorage.gf_seen||''].sort()[1],ok=!c.sus&&c.end>=seen;if(!ok)return false;localStorage.gf_seen=seen;sessionStorage.gf=JSON.stringify({u:c.u,role:c.role,sn:c.sn,n:c.n,end:c.end,ok:true,paid:c.paid,msg:'',t:c.t});location.replace('app');return true}catch(e){return false}}
+onAuthStateChanged(auth,async u=>{U=u;window.__dbg&&__dbg(u?'user':'no-user');document.body.classList.remove('wide');if(location.hash==='#out'){history.replaceState(0,'',location.pathname);if(u)return signOut(auth)}
+if(!u){sessionStorage.removeItem('gf');return authView(location.hash==='#owner'?'own':'in')}
+V.innerHTML='<div class="c h" style="text-align:center">⏳ جاري التحميل...<div id="dbg" dir="ltr" style="font-size:11px;margin-top:8px;word-break:break-all"></div></div>';window.__dbg&&__dbg('reading');
+let tm=0;const lc=(()=>{try{return JSON.parse(localStorage.getItem('gf_last_'+u.uid)||'null')}catch(e){return null}})(),quick=lc&&location.hash!=='#owner'&&location.hash!=='#sub';
+if(quick){if(!navigator.onLine&&offlineEnter(lc))return;tm=setTimeout(()=>offlineEnter(lc),7000)}
+try{const[g,a]=await TO(Promise.all([getDoc(doc(db,'gyms',u.uid)),getDocFromServer(doc(db,'admins',u.uid)).catch(e=>e.code==='unavailable'?getDoc(doc(db,'admins',u.uid)).catch(x=>({err:x})):{err:e})]),20000);window.__dbg&&__dbg('read ok');ADM=!!(a&&a.exists());if(location.hash==='#owner'){if(!ADM){await signOut(auth);return authView('own',a&&a.err?'تعذّر قراءة صلاحية المالك: '+em(a.err):'الحساب ده مش حساب المالك. المعرّف: '+u.uid)}return adminView()}let R='owner',GID=u.uid,SN='';if(g.exists())G=g.data();else if(localStorage.gf_pend)G=await mkGym(u);else{const st=await getDoc(doc(db,'staff',u.uid));if(st.exists()&&st.data().active!==false){R=st.data().role;GID=st.data().gymId;SN=st.data().name||'';const gg=await getDoc(doc(db,'gyms',GID));G=gg.exists()?gg.data():null}else G=null}if(!G){await signOut(auth);return authView('in','الحساب ده غير مسجل كجيم أو معطّل. لو ده حساب المالك استخدم 👑 دخول المالك.')}
+const s=evalG(G);sessionStorage.gf=JSON.stringify({u:GID,role:R,sn:SN,n:G.name,end:s.end,ok:s.ok,paid:s.paid,msg:s.msg,t:tierOf(G)});try{localStorage.setItem('gf_last_'+u.uid,JSON.stringify({u:GID,role:R,sn:SN,n:G.name,end:s.end,paid:s.paid,t:tierOf(G),sus:s.sus}))}catch(e){}
+
+if(s.ok&&location.hash!=='#sub')return location.replace('app');subView(s)}catch(e){if(e.code==='taken'){await signOut(auth).catch(()=>{});return authView('up',em(e))}V.innerHTML=`<div class="c"><div class="err">${em(e)}</div><button class="b" onclick="location.reload()">إعادة المحاولة</button><button class="b s" id="lo">خروج</button></div>`;$('#lo').onclick=()=>signOut(auth)}finally{clearTimeout(tm)}});
+function subView(s){const b=s.sus?'<span class="bd bad">موقوف</span>':!s.ok?'<span class="bd bad">منتهي</span>':s.paid?'<span class="bd ok">مشترك</span>':'<span class="bd tr">تجريبي</span>';
+V.innerHTML=`${s.ok?'<button class="b s" id="bkp">← رجوع للتطبيق</button>':''}<div class="c"><h3>${G.name} ${b}</h3><div class="big" style="color:${s.ok?'var(--ok)':'var(--bad)'}">${s.ok?'باقي '+s.left+' يوم':'🔒 '+s.msg}</div><div class="h" style="text-align:center">${s.paid?'ينتهي':'التجربة تنتهي'} يوم ${fd(s.end)}</div></div>
+<div class="c"><h3>الباقات</h3><div class="row">${Object.keys(TIERS).map(k=>`<button class="${TS===k?'':'s'}" data-t="${k}">${TIERS[k][0]}</button>`).join('')}</div><div class="h" style="margin:8px 0">${TIERS[TS][2].map(x=>'✔ '+x).join('<br>')}</div>${plansHtml()}<div class="h" style="margin-top:10px">الدفع: إنستا باي <b>${PAY.insta}</b> • فودافون كاش <b>${PAY.cash}</b><br>حوّل وابعت صورة التحويل على واتساب، وبنفعّل لك فوراً.</div>
+${PLANS.map((p,i)=>`<button class="b g" data-p="${i}">طلب تفعيل: ${p[0]} (${p[1]} ج)</button>`).join('')}</div>
+${s.ok?'<button class="b" id="op">افتح التطبيق</button>':''}<button class="b s" id="lo">خروج</button>`;
+document.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{const p=PLANS[+x.dataset.p];wa(PAY.wa,`*طلب تفعيل Gym Flow*\n━━━━━━━━━━━━\nالجيم: *${G.name}*\nالإيميل: ${U.email}\nالباقة: *${p[0]} (${p[1]} ج)*\nرقم الحساب: ${U.uid.slice(0,8)}\n\nهبعت صورة التحويل 🧾`)});
+if($('#bkp'))$('#bkp').onclick=()=>location.replace('app');document.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{setT(x.dataset.t);subView(s)});if($('#op'))$('#op').onclick=()=>location.replace('app');$('#lo').onclick=()=>signOut(auth)}
+let GY=[],flt='all',qq='';
+const st=g=>{const s=evalG(g);return{...s,k:s.del?'del':s.sus?'sus':!s.ok?'exp':s.left<=5?'soon':s.paid?'paid':'trial'}};
+async function loadG(){V.querySelector('#gl').innerHTML='<div class="h">⏳</div>';try{GY=(await getDocs(collection(db,'gyms'))).docs.map(x=>({id:x.id,...x.data()}));const old=GY.filter(g=>g.status==='deleted'&&g.deletedAt&&Date.now()-g.deletedAt.toMillis()>TRASH_DAYS*864e5);for(const g of old){try{await deleteDoc(doc(db,'gyms',g.id))}catch(e){}}GY=GY.filter(g=>!old.includes(g));}catch(e){V.querySelector('#gl').innerHTML=`<div class="err">${em(e)}</div>`;return}drawG()}
+function newGymM(){
+const m=modal(`<h3>➕ إنشاء جيم جديد</h3><label>اسم الجيم</label><input id="ngn" placeholder="اسم الجيم"><label>رقم واتساب</label><input id="ngp" type="tel" dir="ltr" placeholder="01xxxxxxxxx"><label>اسم دخول المالك</label><input id="ngu" autocapitalize="none" placeholder="اسم فريد"><label>كلمة السر</label><input id="ngw" type="password" minlength="6"><label>الباقة</label><select id="ngt"><option value="mini">MINI</option><option value="pro">PRO</option><option value="elite">ELITE</option></select><label>تاريخ انتهاء الاشتراك</label><input id="nge" type="date" value="${addD(today(),30)}"><div class="err" id="nge2"></div><button class="b" id="ngs">إنشاء الحساب</button><button class="b s" id="ngc">إلغاء</button>`);
+m.querySelector('#ngc').onclick=()=>m.remove();
+m.querySelector('#ngs').onclick=async()=>{
+const b=m.querySelector('#ngs'),name=m.querySelector('#ngn').value.trim(),phone=m.querySelector('#ngp').value.trim(),username=nz(m.querySelector('#ngu').value),pw=m.querySelector('#ngw').value,tier=m.querySelector('#ngt').value,end=m.querySelector('#nge').value,err=m.querySelector('#nge2');
+if(!name||username.length<3||pw.length<6||!/^\d{4}-\d\d-\d\d$/.test(end)){err.textContent='راجع الاسم واسم الدخول وكلمة السر وتاريخ الانتهاء';return}
+b.disabled=true;err.textContent='⏳ جاري إنشاء الحساب...';
+let sec;
+try{
+if((await getDoc(doc(db,'logins',username))).exists())throw{code:'taken'};
+const email=rid();sec=initializeApp(CFG,'newgym'+Date.now());const sa=getAuth(sec),cred=await createUserWithEmailAndPassword(sa,email,pw);await signOut(sa);
+const gid=cred.user.uid;
+await setDoc(doc(db,'gyms',gid),{name,phone,email,username,status:'active',plan:'paid',tier,createdAt:serverTimestamp(),expiresAt:Timestamp.fromDate(new Date(end+'T23:59:59'))});
+await setDoc(doc(db,'logins',username),{email,gymId:gid,uid:gid});
+await deleteApp(sec).catch(()=>{});sec=null;
+m.remove();await loadG();alert('تم إنشاء الجيم بنجاح. اسم الدخول: '+username);
+}catch(e){if(sec)await deleteApp(sec).catch(()=>{});b.disabled=false;err.textContent=e.code==='taken'?'اسم الدخول مستخدم بالفعل':'تعذّر الإنشاء: '+em(e)}
+}
+}
+function adminView(){document.body.classList.add('wide');V.innerHTML=`<div class="c"><h3>👑 شاشة المالك</h3><div class="h" id="sm"></div><input id="sq" placeholder="🔍 بحث باسم الجيم أو الإيميل أو الرقم"><div class="row" id="ft"></div><div class="row"><button id="newg">➕ إنشاء جيم</button><button id="rf">🔄 تحديث</button><button class="s" id="sup">📥 الدعم</button><button class="s" id="mine">تطبيقي</button><button class="s" id="lo">خروج</button></div></div><div id="gl"></div>`;
+$('#sq').oninput=e=>{qq=e.target.value.trim();drawG()};$('#rf').onclick=loadG;$('#newg').onclick=newGymM;$('#sup').onclick=supList;$('#lo').onclick=()=>signOut(auth);$('#mine').onclick=()=>{location.href=location.pathname};loadG()}
+function drawG(){const K={all:'الكل',trial:'تجريبي',paid:'مشترك',soon:'قرب ينتهي',exp:'منتهي',sus:'موقوف',del:'🗑 المحذوفات'},A=GY.map(g=>({g,s:st(g)})),cnt=k=>k==='all'?A.filter(x=>x.s.k!=='del').length:A.filter(x=>x.s.k===k).length;
+{const act=A.filter(x=>x.s.paid&&x.s.ok&&!x.s.sus),rev=act.reduce((a,x)=>a+TIERS[tierOf(x.g)][1],0);$('#sm').innerHTML=`${cnt('all')} جيم • مشترك فعّال ${act.length} • تجريبي ${cnt('trial')} • منتهي ${cnt('exp')} • موقوف ${cnt('sus')}<br>💰 إيراد شهري تقديري: <b>${rev} جنيه</b> (MINI ${act.filter(x=>tierOf(x.g)==='mini').length} • PRO ${act.filter(x=>tierOf(x.g)==='pro').length} • ELITE ${act.filter(x=>tierOf(x.g)==='elite').length})`}$('#ft').innerHTML=Object.keys(K).map(k=>`<button class="${flt===k?'':'s'}" data-f="${k}">${K[k]} (${cnt(k)})</button>`).join('');
+$('#ft').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;drawG()});
+const L=A.filter(x=>(flt==='all'?x.s.k!=='del':x.s.k===flt)&&(!qq||[x.g.name,x.g.email,x.g.phone].join(' ').includes(qq))).sort((a,b)=>a.s.end<b.s.end?-1:1);
+const B={del:['bad','محذوف'],sus:['bad','موقوف'],exp:['bad','منتهي'],soon:['wn','قرب ينتهي'],paid:['ok','مشترك'],trial:['tr','تجريبي']};
+$('#gl').innerHTML=L.map(({g,s})=>`<div class="c"><h3>${g.name||'؟'} <span class="bd ${B[s.k][0]}">${B[s.k][1]}</span></h3><div class="h">${g.email||''} ${g.phone?'• '+g.phone:''}<br>ينتهي ${fd(s.end)} (${s.left>=0?'باقي '+s.left:'متأخر '+(-s.left)} يوم)${g.note?'<br>📝 '+g.note:''}${s.k==='del'&&g.deletedAt?`<br>🗑 يتحذف نهائياً بعد ${Math.max(0,Math.ceil(TRASH_DAYS-(Date.now()-g.deletedAt.toMillis())/864e5))} يوم`:''}</div>
+${rowH(g,s)}</div>`).join('')||'<div class="c h">مفيش جيمات.</div>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=GY.find(x=>x.id===b.dataset.i),a=b.dataset.a,s=st(g);let u={};const base=s.end>today()?s.end:today();
+if(a[0]==='a')u={expiresAt:ts(addD(base,+a.slice(1))),plan:'paid',status:'active'};else if(a.startsWith('t:'))u={tier:a.slice(2)};else if(a==='m7')u={expiresAt:ts(addD(s.end,-7))};
+else if(a==='dt'){const d=prompt('تاريخ الانتهاء الجديد (YYYY-MM-DD)',s.end);if(!d||!/^\d{4}-\d\d-\d\d$/.test(d))return;u={expiresAt:ts(d)}}
+else if(a==='sus')u={status:s.sus?'active':'suspended'};else if(a==='del'){if(!confirm('نقل جيم "'+g.name+'" لسلة المحذوفات؟\nهيتقفل فوراً ويتحذف نهائياً بعد '+TRASH_DAYS+' يوم، وتقدر ترجّعه قبل كده.'))return;u={status:'deleted',deletedAt:Timestamp.now(),prevStatus:g.status||'active'}}else if(a==='rs'){u={status:g.prevStatus&&g.prevStatus!=='deleted'?g.prevStatus:'active',deletedAt:null}}else if(a==='pd'){if(!confirm('حذف نهائي لجيم "'+g.name+'"؟ مفيش رجوع.'))return;try{await purge(g);GY=GY.filter(x=>x.id!==g.id);drawG()}catch(x){alert(em(x))}return}else if(a==='ed')return editM(g);else if(a==='pw')return pwM(g);else if(a==='dtl')return infoM(g);
+else if(a==='wa'){const t=s.ok?`*تذكير بتجديد الاشتراك*\n\nاشتراك جيمك في التطبيق هينتهي يوم *${fd(s.end)}* (باقي ${s.left} يوم).`:`*اشتراك التطبيق منتهي*\n\nاشتراك جيمك انتهى يوم *${fd(s.end)}* واتقفل لحد ما يتجدد. بياناتك محفوظة ومحدش بيشوفها.`;
+return wa((g.phone||'').replace(/\D/g,'').replace(/^2/,'')||'',`*Gym Flow* 🏋️\n━━━━━━━━━━━━\n${t}\n\nأهلاً *${g.name}* 👋\n\nالباقات:\n${planTxt()}\n\nالدفع: إنستا باي ${PAY.insta} • فودافون كاش ${PAY.cash}\nابعتلي صورة التحويل وأفعّله فوراً ✅\n━━━━━━━━━━━━\nمع تحيات *Gym Flow*`)}
+b.disabled=true;try{await updateDoc(doc(db,'gyms',g.id),u);Object.assign(g,u);if(u.expiresAt)g.expiresAt=u.expiresAt}catch(x){alert(em(x))}drawG()});
+const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function modal(h){const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(3,5,20,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9;overflow:auto';m.innerHTML='<div class="c" style="width:100%;max-width:460px;margin:0">'+h+'</div>';m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);return m}
+function rowH(g,s){const i=`data-i="${g.id}"`;if(s.k==='del')return`<div class="row"><button class="g" data-a="rs" ${i}>♻️ استرجاع</button><button class="r" data-a="pd" ${i}>حذف نهائي</button><button class="s" data-a="dtl" ${i}>👁 تفاصيل</button></div>`;
+return`<div class="row"><button class="g" data-a="a30" ${i}>+30 يوم</button><button class="g" data-a="a90" ${i}>+90</button><button class="g" data-a="a365" ${i}>+سنة</button><button class="s" data-a="m7" ${i}>-7</button><button class="s" data-a="dt" ${i}>تاريخ</button><button class="${s.sus?'g':'r'}" data-a="sus" ${i}>${s.sus?'تشغيل':'إيقاف'}</button><button class="s" data-a="ed" ${i}>✏️ تعديل</button><button class="g" data-a="pw" ${i}>🔑 كلمة سر جديدة</button><button class="s" data-a="dtl" ${i}>👁 تفاصيل</button><button class="${tierOf(g)==='mini'?'g':'s'}" data-a="t:mini" ${i}>MINI</button><button class="${tierOf(g)==='pro'?'g':'s'}" data-a="t:pro" ${i}>PRO</button><button class="${tierOf(g)==='elite'?'g':'s'}" data-a="t:elite" ${i}>ELITE</button><button class="g" data-a="wa" ${i}>📲 تذكير</button><button class="r" data-a="del" ${i}>🗑 حذف</button></div>`}
+function infoM(g){const s=st(g),R=(k,v)=>`<div class="pl"><span class="h">${k}</span><b dir="auto" style="text-align:left;word-break:break-all">${esc(v)||'-'}</b></div>`;
+const m=modal(`<h3>👁 ${esc(g.name)}</h3>${R('اسم الدخول',g.username)}${R('الإيميل الداخلي',g.email)}${R('الهاتف',g.phone)}${R('الحالة',g.status)}${R('الخطة',g.plan)}${R('تاريخ الإنشاء',g.createdAt?day(g.createdAt.toDate()):'')}${R('ينتهي',fd(s.end))}${R('ملاحظة',g.note)}${R('المعرّف UID',g.id)}<button class="b s" id="mc">إغلاق</button>`);m.querySelector('#mc').onclick=()=>m.remove()}
+function editM(g){const m=modal(`<h3>✏️ تعديل ${esc(g.name)}</h3><label>اسم الجيم</label><input id="e1" value="${esc(g.name)}"><label>رقم الواتساب</label><input id="e2" type="tel" dir="ltr" value="${esc(g.phone)}"><label>الخطة</label><select id="e4"><option value="trial">تجريبي</option><option value="paid">مشترك</option></select><label>الباقة</label><select id="e7"><option value="mini">MINI</option><option value="pro">PRO</option><option value="elite">ELITE</option></select><label>ملاحظة (ليك بس)</label><input id="e5" value="${esc(g.note)}"><div class="err" id="e6"></div><button class="b" id="es">حفظ</button><button class="b s" id="ec">إلغاء</button>`);
+m.querySelector('#e4').value=g.plan==='trial'?'trial':'paid';m.querySelector('#e7').value=g.tier||'mini';m.querySelector('#ec').onclick=()=>m.remove();
+m.querySelector('#es').onclick=async()=>{const u={name:m.querySelector('#e1').value.trim()||g.name,phone:m.querySelector('#e2').value.trim(),plan:m.querySelector('#e4').value,tier:m.querySelector('#e7').value,note:m.querySelector('#e5').value.trim()};try{await updateDoc(doc(db,'gyms',g.id),u);Object.assign(g,u);m.remove();drawG()}catch(x){m.querySelector('#e6').textContent=em(x)}}}
+async function purge(g){for(const c of['players','jobs','config']){const q=await getDocs(collection(db,'gyms',g.id,c));for(let i=0;i<q.docs.length;i+=400){const b=writeBatch(db);q.docs.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}}
+const st=await getDocs(query(collection(db,'staff'),where('gymId','==',g.id)));for(const d of st.docs){if(d.data().username)await deleteDoc(doc(db,'logins',nz(d.data().username))).catch(()=>{});await deleteDoc(d.ref)}
+if(g.username)await deleteDoc(doc(db,'logins',nz(g.username))).catch(()=>{});await deleteDoc(doc(db,'gyms',g.id))}
+async function setLogin(g,uname,pw){const k=nz(uname);if(k.length<3)throw{code:'short'};if(pw.length<6)throw{code:'auth/weak-password'};const old=await getDoc(doc(db,'logins',k));if(old.exists()&&old.data().gymId!==g.id)throw{code:'taken'};
+const email=rid(),sec=initializeApp(CFG,'s'+Date.now()),sa=getAuth(sec),c=await createUserWithEmailAndPassword(sa,email,pw);await signOut(sa);deleteApp(sec).catch(()=>{});
+const prev=await getDocs(query(collection(db,'staff'),where('gymId','==',g.id),where('role','==','owner')));for(const d of prev.docs)await deleteDoc(d.ref);
+await setDoc(doc(db,'staff',c.user.uid),{gymId:g.id,name:g.name||'',role:'owner',username:k,active:true,createdAt:serverTimestamp()});
+if(g.username&&nz(g.username)!==k)await deleteDoc(doc(db,'logins',nz(g.username))).catch(()=>{});
+await setDoc(doc(db,'logins',k),{email,gymId:g.id,uid:c.user.uid});await updateDoc(doc(db,'gyms',g.id),{username:k});g.username=k;return k}
+function pwM(g){const m=modal(`<h3>🔑 كلمة سر جديدة لـ ${esc(g.name)}</h3><div class="h">بيتعمل حساب دخول جديد بنفس بيانات الجيم (اللاعبين والإعدادات زي ما هي). الدخول بالاسم وكلمة السر بس، من غير إيميل.</div><label>اسم الدخول</label><input id="p1" value="${esc(g.username||'')}" autocapitalize="none"><label>كلمة السر الجديدة</label><input id="p2" value="${genPw()}" dir="ltr"><div class="err" id="p3"></div><button class="b" id="p4">تنفيذ</button><button class="b s" id="p5">إلغاء</button>`);
+m.querySelector('#p5').onclick=()=>m.remove();m.querySelector('#p4').onclick=async()=>{const b=m.querySelector('#p4'),u=m.querySelector('#p1').value,p=m.querySelector('#p2').value;b.disabled=true;m.querySelector('#p3').textContent='⏳';
+try{const k=await setLogin(g,u,p),t=`*Gym Flow* 🏋️\nبيانات دخول جيم *${g.name}*\n\nاسم الدخول: ${k}\nكلمة السر: ${p}\n\nالرابط: ${location.origin+location.pathname.replace(/[^/]*$/,'')}`;
+m.querySelector('.c').innerHTML=`<h3>✅ تم</h3><div class="pl"><span class="h">اسم الدخول</span><b dir="ltr">${esc(k)}</b></div><div class="pl"><span class="h">كلمة السر</span><b dir="ltr">${esc(p)}</b></div><button class="b g" id="p6">📲 إرسال على واتساب</button><button class="b s" id="p7">نسخ</button><button class="b s" id="p8">إغلاق</button>`;
+m.querySelector('#p6').onclick=()=>wa((g.phone||'').replace(/\D/g,'').replace(/^2/,''),t);m.querySelector('#p7').onclick=()=>navigator.clipboard?.writeText(t.replace(/\*/g,''));m.querySelector('#p8').onclick=()=>{m.remove();drawG()}}
+catch(x){b.disabled=false;m.querySelector('#p3').textContent=x.code==='short'?'الاسم 3 أحرف على الأقل':em(x)}}}
+async function supList(){try{const q=await getDocs(collection(db,'tickets')),L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.t&&b.t.toMillis&&b.t.toMillis())||0)-((a.t&&a.t.toMillis&&a.t.toMillis())||0));
+const m=modal('<h3>📥 الدعم الفني</h3>'+(L.map(x=>`<div class="pl"><span>${esc(x.gymName||x.id)} ${x.lastFrom==='gym'?'<span class="bd wn">جديد</span>':''}<div class="h">${esc((x.last||'').slice(0,50))}</div></span><button data-tk="${x.id}">فتح</button></div>`).join('')||'<div class="h">مفيش رسائل لسه.</div>')+'<button class="b s" id="tc">إغلاق</button>');
+m.querySelector('#tc').onclick=()=>m.remove();m.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{m.remove();supChat(L.find(x=>x.id===b.dataset.tk))})}catch(e){alert(em(e))}}
+function supChat(g){const m=modal(`<h3>💬 ${esc(g.gymName||g.id)}</h3>${g.phone?`<div class="h">📞 ${esc(g.phone)}</div>`:''}<div id="tm" style="max-height:40vh;overflow:auto"></div><textarea id="tt" rows="3" style="width:100%;margin-top:8px"></textarea><button class="b" id="ts">إرسال الرد</button><button class="b s" id="tx">إغلاق</button>`);
+const un=onSnapshot(query(collection(db,'tickets',g.id,'msgs'),orderBy('t')),s=>{const b=m.querySelector('#tm');b.innerHTML=s.docs.map(d=>{const x=d.data();return`<div class="pl" style="display:block"><b>${x.from==='admin'?'أنت':x.from==='auto'?'🤖 رد آلي':'الجيم'}</b> <span class="h">${x.t&&x.t.toDate?x.t.toDate().toLocaleString('ar-EG'):''}</span><div>${esc(x.text)}</div></div>`}).join('');b.scrollTop=b.scrollHeight});
+m.onclick=e=>{if(e.target===m){un();m.remove()}};m.querySelector('#tx').onclick=()=>{un();m.remove()};
+m.querySelector('#ts').onclick=async()=>{const t=m.querySelector('#tt').value.trim();if(!t)return;m.querySelector('#tt').value='';try{await addDoc(collection(db,'tickets',g.id,'msgs'),{from:'admin',by:'admin',text:t,t:serverTimestamp()});await setDoc(doc(db,'tickets',g.id),{last:t,lastFrom:'admin',t:serverTimestamp()},{merge:true})}catch(e){alert(em(e))}}}
+const ts=s=>Timestamp.fromDate(new Date(s+'T23:59:59'));
+if(!NATIVE&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+if(!NATIVE&&'serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+</script>
+<script>
+(()=> {
+  const enhance = root => {
+    (root||document).querySelectorAll('input[type="password"]:not([data-pw-ready])').forEach(input=>{
+      input.dataset.pwReady='1';
+      const wrap=document.createElement('span');
+      wrap.className='pw-wrap';
+      input.parentNode.insertBefore(wrap,input);
+      wrap.appendChild(input);
+      const btn=document.createElement('button');
+      btn.type='button'; btn.className='pw-toggle'; btn.textContent='👁';
+      btn.setAttribute('aria-label','إظهار كلمة المرور');
+      btn.addEventListener('click',()=>{
+        const show=input.type==='password';
+        input.type=show?'text':'password';
+        btn.textContent=show?'🙈':'👁';
+        btn.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');
+      });
+      wrap.appendChild(btn);
+    });
+  };
+  const start=()=> {
+    enhance(document);
+    new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
+      if(n.nodeType===1){if(n.matches?.('input[type="password"]'))enhance(n.parentNode);else enhance(n);}
+    }))).observe(document.documentElement,{childList:true,subtree:true});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+</body></html>
